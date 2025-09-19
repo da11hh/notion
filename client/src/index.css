@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222, 84%, 4.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(222, 84%, 4.9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(222, 84%, 4.9%);
+  --primary: hsl(221, 83%, 53%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(222, 47%, 11%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --accent: hsl(210, 40%, 96%);
+  --accent-foreground: hsl(222, 47%, 11%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --ring: hsl(221, 83%, 53%);
+  --chart-1: hsl(221, 83%, 53%);
+  --chart-2: hsl(159, 78%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(210, 40%, 96%);
+  --sidebar-foreground: hsl(222, 84%, 4.9%);
+  --sidebar-primary: hsl(221, 83%, 53%);
+  --sidebar-primary-foreground: hsl(210, 40%, 98%);
+  --sidebar-accent: hsl(210, 40%, 96%);
+  --sidebar-accent-foreground: hsl(222, 47%, 11%);
+  --sidebar-border: hsl(214, 32%, 91%);
+  --sidebar-ring: hsl(221, 83%, 53%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Fira Code', monospace;
+  --radius: 8px;
+  --shadow-2xs: 0px 1px 2px 0px hsl(221, 83%, 53%, 0.05);
+  --shadow-xs: 0px 1px 2px 0px hsl(221, 83%, 53%, 0.05);
+  --shadow-sm: 0px 1px 2px 0px hsl(221, 83%, 53%, 0.05), 0px 1px 3px -1px hsl(221, 83%, 53%, 0.1);
+  --shadow: 0px 1px 2px 0px hsl(221, 83%, 53%, 0.05), 0px 1px 3px -1px hsl(221, 83%, 53%, 0.1);
+  --shadow-md: 0px 4px 6px -1px hsl(221, 83%, 53%, 0.1), 0px 2px 4px -1px hsl(221, 83%, 53%, 0.06);
+  --shadow-lg: 0px 10px 15px -3px hsl(221, 83%, 53%, 0.1), 0px 4px 6px -2px hsl(221, 83%, 53%, 0.05);
+  --shadow-xl: 0px 20px 25px -5px hsl(221, 83%, 53%, 0.1), 0px 10px 10px -5px hsl(221, 83%, 53%, 0.04);
+  --shadow-2xl: 0px 25px 50px -12px hsl(221, 83%, 53%, 0.25);
+}
+
+.dark {
+  --background: hsl(222, 84%, 4.9%);
+  --foreground: hsl(210, 40%, 98%);
+  --card: hsl(222, 84%, 4.9%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --popover: hsl(222, 84%, 4.9%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(221, 83%, 53%);
+  --primary-foreground: hsl(222, 84%, 4.9%);
+  --secondary: hsl(217, 32%, 17%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217, 32%, 17%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --accent: hsl(217, 32%, 17%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217, 32%, 17%);
+  --input: hsl(217, 32%, 17%);
+  --ring: hsl(221, 83%, 53%);
+  --chart-1: hsl(221, 83%, 53%);
+  --chart-2: hsl(159, 78%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(222, 84%, 4.9%);
+  --sidebar-foreground: hsl(210, 40%, 98%);
+  --sidebar-primary: hsl(221, 83%, 53%);
+  --sidebar-primary-foreground: hsl(222, 84%, 4.9%);
+  --sidebar-accent: hsl(217, 32%, 17%);
+  --sidebar-accent-foreground: hsl(210, 40%, 98%);
+  --sidebar-border: hsl(217, 32%, 17%);
+  --sidebar-ring: hsl(221, 83%, 53%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  /* Drag and drop styles */
+  .drag-handle {
+    cursor: grab;
+  }
+  
+  .drag-handle:active {
+    cursor: grabbing;
+  }
+  
+  .dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+  }
+  
+  .drop-zone {
+    border: 2px dashed hsl(var(--primary));
+    background-color: hsl(var(--primary) / 0.05);
+  }
+
+  /* Rich editor styles */
+  .rich-editor {
+    min-height: 200px;
+  }
+
+  .rich-editor:focus {
+    outline: none;
+    border-color: hsl(var(--ring));
+  }
+
+  /* Search results styles */
+  .search-results {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* Scrollbar styles */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  /* Content editable placeholders */
+  [contenteditable]:empty::before {
+    content: attr(placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+    display: block;
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Gradient backgrounds for boards */
+  .board-gradient-blue {
+    background: linear-gradient(135deg, hsl(221, 83%, 53%, 0.1), hsl(221, 83%, 53%, 0.05));
+  }
+
+  .board-gradient-green {
+    background: linear-gradient(135deg, hsl(147, 78%, 42%, 0.1), hsl(147, 78%, 42%, 0.05));
+  }
+
+  .board-gradient-purple {
+    background: linear-gradient(135deg, hsl(271, 81%, 56%, 0.1), hsl(271, 81%, 56%, 0.05));
+  }
+
+  /* Loading animations */
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+
+  /* Focus visible styles */
+  .focus-visible:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Button hover states */
+  .btn-primary {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border: 1px solid hsl(var(--primary));
+  }
+
+  .btn-primary:hover {
+    background-color: hsl(var(--primary) / 0.9);
+  }
+
+  .btn-secondary {
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .btn-secondary:hover {
+    background-color: hsl(var(--secondary) / 0.8);
+  }
+
+  /* Typography improvements */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  /* Form input states */
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: hsl(var(--ring));
+    box-shadow: 0 0 0 2px hsl(var(--ring) / 0.2);
+  }
+
+  /* Badge styles */
+  .badge-red {
+    background-color: hsl(0, 84%, 95%);
+    color: hsl(0, 84%, 40%);
+  }
+
+  .badge-blue {
+    background-color: hsl(221, 83%, 95%);
+    color: hsl(221, 83%, 40%);
+  }
+
+  .badge-green {
+    background-color: hsl(147, 78%, 95%);
+    color: hsl(147, 78%, 30%);
+  }
+
+  .badge-purple {
+    background-color: hsl(271, 81%, 95%);
+    color: hsl(271, 81%, 40%);
+  }
+
+  .badge-yellow {
+    background-color: hsl(42, 93%, 95%);
+    color: hsl(42, 93%, 40%);
+  }
+
+  .badge-pink {
+    background-color: hsl(341, 75%, 95%);
+    color: hsl(341, 75%, 40%);
+  }
+
+  .badge-gray {
+    background-color: hsl(215, 16%, 95%);
+    color: hsl(215, 16%, 40%);
+  }
+}

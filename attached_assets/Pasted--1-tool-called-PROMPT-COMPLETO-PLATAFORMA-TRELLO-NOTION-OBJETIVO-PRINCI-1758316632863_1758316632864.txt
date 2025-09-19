@@ -1,0 +1,483 @@
+[1 tool called]
+
+# **🚀 PROMPT COMPLETO - PLATAFORMA TRELLO + NOTION**
+
+---
+
+## **🎯 OBJETIVO PRINCIPAL**
+
+Criar uma plataforma completa que combine as melhores funcionalidades do **Trello** (gestão de projetos) e **Notion** (gestão de conhecimento) em uma única aplicação web moderna.
+
+## **📋 FUNCIONALIDADES CORE NECESSÁRIAS**
+
+### **🔹 PARTE TRELLO - GESTÃO DE PROJETOS**
+
+#### **1. Boards (Quadros)**
+```javascript
+// Estrutura de dados necessária
+const Board = {
+  id: string,
+  title: string,
+  description: string,
+  background: string, // cor ou imagem
+  visibility: 'private' | 'team' | 'public',
+  members: [userId],
+  lists: [List],
+  labels: [Label],
+  createdAt: timestamp,
+  updatedAt: timestamp
+}
+```
+
+#### **2. Lists (Listas/Colunas)**
+```javascript
+const List = {
+  id: string,
+  boardId: string,
+  title: string,
+  position: number,
+  cards: [Card],
+  isArchived: boolean
+}
+```
+
+#### **3. Cards (Cartões)**
+```javascript
+const Card = {
+  id: string,
+  listId: string,
+  title: string,
+  description: string,
+  position: number,
+  dueDate: timestamp,
+  labels: [labelId],
+  members: [userId],
+  checklists: [Checklist],
+  attachments: [Attachment],
+  comments: [Comment],
+  cover: string, // imagem de capa
+  isArchived: boolean
+}
+```
+
+#### **4. Funcionalidades do Trello**
+- **Drag & Drop** entre listas e cards
+- **Labels coloridos** personalizáveis
+- **Membros** com avatars e permissões
+- **Checklists** com progresso visual
+- **Anexos** de arquivos e links
+- **Comentários** com menções
+- **Filtros** por membro, label, data
+- **Pesquisa** global
+- **Atividades** (log de mudanças)
+- **Templates** de boards
+
+### **🔹 PARTE NOTION - GESTÃO DE CONHECIMENTO**
+
+#### **1. Pages (Páginas)**
+```javascript
+const Page = {
+  id: string,
+  title: string,
+  icon: string, // emoji ou upload
+  cover: string, // imagem de capa
+  parentId: string, // página pai
+  blocks: [Block],
+  properties: object, // metadados customizáveis
+  permissions: object,
+  createdAt: timestamp,
+  updatedAt: timestamp
+}
+```
+
+#### **2. Blocks (Blocos de Conteúdo)**
+```javascript
+const Block = {
+  id: string,
+  pageId: string,
+  type: 'text' | 'heading' | 'list' | 'quote' | 'code' | 'image' | 'video' | 'database' | 'embed',
+  content: object, // conteúdo específico do tipo
+  position: number,
+  children: [Block] // blocos aninhados
+}
+```
+
+#### **3. Databases (Bancos de Dados)**
+```javascript
+const Database = {
+  id: string,
+  title: string,
+  description: string,
+  properties: {
+    [key]: {
+      type: 'title' | 'text' | 'number' | 'select' | 'date' | 'checkbox' | 'url' | 'email',
+      options: array // para select/multi-select
+    }
+  },
+  views: [View], // diferentes visualizações
+  entries: [Entry]
+}
+```
+
+#### **4. Funcionalidades do Notion**
+- **Editor de texto rico** com formatação
+- **Blocos flexíveis** (arrastar e soltar)
+- **Bancos de dados** relacionais
+- **Templates** de páginas
+- **Fórmulas** e rollups
+- **Filtros e ordenação** avançados
+- **Hierarquia** de páginas
+- **Compartilhamento** com permissões granulares
+- **Comentários** e colaboração
+- **Versionamento** de páginas
+
+## **🎨 DESIGN E INTERFACE**
+
+### **1. Layout Principal**
+```css
+.main-layout {
+  display: grid;
+  grid-template-areas: 
+    "sidebar header header"
+    "sidebar workspace workspace";
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 60px 1fr;
+  height: 100vh;
+}
+
+.sidebar {
+  background: #f8f9fa;
+  border-right: 1px solid #e9ecef;
+  overflow-y: auto;
+}
+
+.workspace {
+  overflow: hidden;
+  position: relative;
+}
+```
+
+### **2. Sidebar Navigation**
+```javascript
+// Estrutura da navegação
+const Navigation = {
+  sections: [
+    {
+      title: 'Projetos',
+      type: 'boards',
+      items: [Board],
+      collapsed: false
+    },
+    {
+      title: 'Páginas',
+      type: 'pages', 
+      items: [Page],
+      collapsed: false
+    },
+    {
+      title: 'Bancos de Dados',
+      type: 'databases',
+      items: [Database],
+      collapsed: false
+    }
+  ]
+}
+```
+
+### **3. Componentes Visuais**
+- **Cards Trello** com shadow e hover effects
+- **Páginas Notion** com ícones e hierarquia
+- **Toolbar flutuante** para formatação
+- **Modals** para edição detalhada
+- **Dropdowns** contextuais
+- **Tooltips** informativos
+- **Loading states** elegantes
+
+## **⚙️ FUNCIONALIDADES TÉCNICAS**
+
+### **1. Sistema de Autenticação**
+```javascript
+const User = {
+  id: string,
+  email: string,
+  name: string,
+  avatar: string,
+  workspaces: [workspaceId],
+  preferences: object,
+  subscription: 'free' | 'pro' | 'team'
+}
+```
+
+### **2. Workspace (Espaço de Trabalho)**
+```javascript
+const Workspace = {
+  id: string,
+  name: string,
+  description: string,
+  members: [Member],
+  boards: [boardId],
+  pages: [pageId],
+  databases: [databaseId],
+  settings: object
+}
+```
+
+### **3. Sistema de Permissões**
+```javascript
+const Permission = {
+  userId: string,
+  resourceId: string,
+  resourceType: 'board' | 'page' | 'database',
+  role: 'owner' | 'admin' | 'editor' | 'viewer',
+  canEdit: boolean,
+  canShare: boolean,
+  canDelete: boolean
+}
+```
+
+### **4. Real-time Collaboration**
+```javascript
+// WebSocket para colaboração em tempo real
+const CollaborationEvent = {
+  type: 'cursor' | 'edit' | 'comment' | 'presence',
+  userId: string,
+  resourceId: string,
+  data: object,
+  timestamp: timestamp
+}
+```
+
+## **🛠️ STACK TECNOLÓGICO**
+
+### **Frontend:**
+```javascript
+// React com hooks modernos
+- React 18+ com Concurrent Features
+- TypeScript para type safety
+- Styled Components ou Emotion para CSS-in-JS
+- React DnD para drag & drop
+- React Query para state management
+- Socket.io-client para real-time
+```
+
+### **Backend:**
+```javascript
+// Node.js + Express
+- Express.js framework
+- Socket.io para WebSockets
+- Multer para upload de arquivos
+- JWT para autenticação
+- Bcrypt para passwords
+- Rate limiting
+```
+
+### **Database:**
+```javascript
+// PostgreSQL com Prisma ORM
+- PostgreSQL como database principal
+- Prisma ORM para queries type-safe
+- Redis para cache e sessions
+- Cloudinary para armazenamento de imagens
+```
+
+## **📱 FUNCIONALIDADES AVANÇADAS**
+
+### **1. Editor de Texto Rico**
+```javascript
+// Implementar editor similar ao Notion
+const RichTextEditor = {
+  features: [
+    'bold', 'italic', 'underline', 'strikethrough',
+    'headings', 'lists', 'quotes', 'code',
+    'links', 'mentions', 'emojis',
+    'tables', 'dividers', 'colors'
+  ],
+  shortcuts: {
+    '/': 'command palette',
+    '**': 'bold',
+    '##': 'heading',
+    '[]': 'checklist'
+  }
+}
+```
+
+### **2. Sistema de Templates**
+```javascript
+const Template = {
+  id: string,
+  name: string,
+  description: string,
+  type: 'board' | 'page' | 'database',
+  structure: object, // estrutura completa
+  category: string,
+  isPublic: boolean,
+  usageCount: number
+}
+```
+
+### **3. Automações**
+```javascript
+const Automation = {
+  id: string,
+  name: string,
+  trigger: {
+    type: 'card_moved' | 'due_date' | 'member_added',
+    conditions: object
+  },
+  actions: [
+    {
+      type: 'assign_member' | 'add_label' | 'create_card',
+      parameters: object
+    }
+  ]
+}
+```
+
+### **4. Integrações**
+```javascript
+const Integration = {
+  services: [
+    'google-calendar',
+    'slack',
+    'discord', 
+    'github',
+    'figma',
+    'zapier'
+  ],
+  webhooks: [Webhook],
+  apiKeys: [ApiKey]
+}
+```
+
+## **🎯 IMPLEMENTAÇÃO PASSO A PASSO**
+
+### **FASE 1: Core Foundation (Semana 1-2)**
+1. **Setup do projeto** com React + TypeScript
+2. **Autenticação** básica (login/register)
+3. **Layout principal** com sidebar
+4. **Roteamento** entre boards e páginas
+5. **Database schema** inicial
+
+### **FASE 2: Trello Features (Semana 3-4)**
+1. **Boards CRUD** (criar, editar, deletar)
+2. **Lists** com drag & drop básico
+3. **Cards** com informações básicas
+4. **Drag & drop** avançado entre listas
+5. **Labels** e **membros**
+
+### **FASE 3: Notion Features (Semana 5-6)**
+1. **Pages** com hierarquia
+2. **Editor de texto** básico
+3. **Blocos** de conteúdo
+4. **Databases** simples
+5. **Templates** básicos
+
+### **FASE 4: Advanced Features (Semana 7-8)**
+1. **Real-time collaboration**
+2. **Comentários** e menções
+3. **Anexos** e uploads
+4. **Pesquisa** global
+5. **Permissões** avançadas
+
+### **FASE 5: Polish & Deploy (Semana 9-10)**
+1. **Otimizações** de performance
+2. **Mobile responsive**
+3. **Testes** automatizados
+4. **Deploy** e configuração
+5. **Documentação**
+
+## **🔧 ESTRUTURA DE ARQUIVOS**
+
+```
+/src
+  /components
+    /common
+      - Button.tsx
+      - Modal.tsx
+      - Dropdown.tsx
+    /trello
+      - Board.tsx
+      - List.tsx
+      - Card.tsx
+      - DragProvider.tsx
+    /notion
+      - Page.tsx
+      - Block.tsx
+      - Database.tsx
+      - RichEditor.tsx
+  /pages
+    - Dashboard.tsx
+    - BoardView.tsx
+    - PageView.tsx
+    - DatabaseView.tsx
+  /hooks
+    - useAuth.tsx
+    - useDragDrop.tsx
+    - useRealtime.tsx
+  /services
+    - api.ts
+    - websocket.ts
+    - storage.ts
+  /types
+    - index.ts
+    - trello.ts
+    - notion.ts
+  /utils
+    - helpers.ts
+    - constants.ts
+```
+
+## **📊 MÉTRICAS DE SUCESSO**
+
+### **Performance:**
+- Carregamento inicial < 3s
+- Drag & drop < 100ms latency
+- Real-time updates < 500ms
+- Database queries < 200ms
+
+### **Usabilidade:**
+- Interface intuitiva
+- Shortcuts de teclado
+- Mobile responsive
+- Acessibilidade WCAG 2.1
+
+### **Escalabilidade:**
+- Suporte a 1000+ cards por board
+- 100+ páginas por workspace
+- 50+ usuários simultâneos
+- 99.9% uptime
+
+## **🚀 DEPLOY E INFRAESTRUTURA**
+
+### **Ambiente de Produção:**
+```yaml
+# Vercel/Netlify para frontend
+Frontend:
+  - Build otimizado
+  - CDN global
+  - SSL automático
+  
+# Railway/Heroku para backend  
+Backend:
+  - Auto-scaling
+  - Load balancing
+  - Health checks
+  
+# Supabase/PlanetScale para database
+Database:
+  - Backups automáticos
+  - Réplicas de leitura
+  - Monitoring
+```
+
+---
+
+## **💡 PROMPT FINAL PARA REPLIT**
+
+**Por favor, implemente esta plataforma completa Trello + Notion seguindo exatamente esta especificação. Comece pela Fase 1 (Core Foundation) e implemente as funcionalidades uma a uma, testando cada etapa antes de prosseguir. Use as melhores práticas de desenvolvimento e garanta que o código seja escalável e mantível.**
+
+**Foque na experiência do usuário e certifique-se de que todas as funcionalidades drag & drop, real-time collaboration e rich text editing funcionem perfeitamente.**
+
+---
+
+**Este prompt vai criar uma plataforma completa e profissional! 🚀**
